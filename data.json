@@ -1,0 +1,1055 @@
+{
+  "version": "proora-v2.0-paper-only",
+  "mode": "PAPER_ONLY",
+  "live_trading_allowed": false,
+  "generated_at_utc": "2026-12-05 16:31 UTC",
+  "updated_date_short": "05 Dec",
+  "global_agent": {
+    "version": "proora-v2.0-paper-only",
+    "mode": "PAPER_ONLY",
+    "live_trading_allowed": false,
+    "automatic_promotion_allowed": false,
+    "evaluation_label": "GLOBAL_MULTI_ASSET_V25_LIVE",
+    "cost_scenarios": {
+      "1x": {
+        "bars": 1562,
+        "start_date": "2020-10-16",
+        "end_date": "2026-12-04",
+        "ending_equity_eur": 204.5055,
+        "liquidation_equity_eur": 204.228,
+        "liquidation_return_pct": 104.228,
+        "cagr_pct": 12.21,
+        "max_close_dd_pct": 38.152,
+        "max_intrabar_dd_pct": 39.793,
+        "sharpe_ann": 0.819,
+        "sortino_ann": 1.153,
+        "calmar": 0.307,
+        "deflated_sharpe_prob": 0.8337,
+        "trade_count": 325,
+        "total_friction_eur": 25.8282
+      },
+      "2x": {
+        "bars": 1562,
+        "start_date": "2020-10-16",
+        "end_date": "2026-12-04",
+        "ending_equity_eur": 167.7908,
+        "liquidation_equity_eur": 167.3352,
+        "liquidation_return_pct": 67.335,
+        "cagr_pct": 8.661,
+        "max_close_dd_pct": 42.185,
+        "max_intrabar_dd_pct": 42.884,
+        "sharpe_ann": 0.612,
+        "sortino_ann": 0.85,
+        "calmar": 0.202,
+        "deflated_sharpe_prob": 0.6789,
+        "trade_count": 325,
+        "total_friction_eur": 46.172
+      },
+      "3x": {
+        "bars": 1562,
+        "start_date": "2020-10-16",
+        "end_date": "2026-12-04",
+        "ending_equity_eur": 136.7558,
+        "liquidation_equity_eur": 136.1987,
+        "liquidation_return_pct": 36.199,
+        "cagr_pct": 5.111,
+        "max_close_dd_pct": 46.959,
+        "max_intrabar_dd_pct": 47.774,
+        "sharpe_ann": 0.399,
+        "sortino_ann": 0.546,
+        "calmar": 0.107,
+        "deflated_sharpe_prob": 0.4765,
+        "trade_count": 329,
+        "total_friction_eur": 62.4584
+      }
+    },
+    "benchmark_60_40": {
+      "liquidation_return_pct": 68.19,
+      "cagr_pct": 8.75,
+      "max_intrabar_dd_pct": 17.097,
+      "sharpe_ann": 0.895,
+      "calmar": 0.512
+    },
+    "benchmark_xeon": {
+      "liquidation_return_pct": 10.818,
+      "cagr_pct": 1.671,
+      "max_intrabar_dd_pct": 1.28,
+      "sharpe_ann": 6.643,
+      "calmar": 1.305
+    },
+    "skeptic_verdict": "NO_GO_RESEARCH",
+    "skeptic_failures": [
+      "intrabar_dd_exceeds_38pct",
+      "does_not_beat_60_40_risk_adjusted"
+    ],
+    "pillar_weights_pct": {
+      "cash": 20.0,
+      "gold": 0.0,
+      "stocks": 80.0,
+      "crypto": 0.0
+    },
+    "macro_chip": "ROTAZIONE TRADIZIONALE",
+    "macro_word": "SELETTIVO",
+    "voice_main": "Fuori dalle Crypto, attivo su Azioni e Difesa.",
+    "voice_sub": "Crypto in fase debole (0% allocato); capitale distribuito tra Azioni (80%), Oro (0%) e Monetario EUR (20%).",
+    "why_long": "Ampiezza attuale: 0/6 crypto e 2/2 indici azionari superano il rendimento del Monetario EUR con trend confermato. Ogni peso è scalato in modo inverso alla volatilità.",
+    "next_trigger": "Rientro o rotazione solo quando un asset supera la soglia di trend netto oltre il monetario EUR (o pullback ipervenduto sano su azionario); uscite di sicurezza immediate su rottura trend o stress di volatilità.",
+    "signals": [
+      {
+        "symbol": "BTC-EUR",
+        "name": "BTC · Bitvavo",
+        "pillar": "crypto",
+        "eligible": false,
+        "action": "ATTENDI",
+        "engine": "TSMOM 20/60",
+        "regime": "HIGH_VOL_STRESS",
+        "score": -0.6401,
+        "vol": 0.7115,
+        "r20": -0.2786,
+        "r60": -0.4499,
+        "rsi": 20.01,
+        "stop_price": null,
+        "last_close": 42063.0,
+        "why": "Trend crypto debole o negativo (60g -45.0%): capitale protetto fuori posizione.",
+        "invalidation": "Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."
+      },
+      {
+        "symbol": "ETH-EUR",
+        "name": "ETH · Bitvavo",
+        "pillar": "crypto",
+        "eligible": false,
+        "action": "ATTENDI",
+        "engine": "TSMOM 20/60",
+        "regime": "HIGH_VOL_STRESS",
+        "score": -0.6544,
+        "vol": 0.7116,
+        "r20": -0.1884,
+        "r60": -0.4601,
+        "rsi": 29.49,
+        "stop_price": null,
+        "last_close": 1305.12,
+        "why": "Trend crypto debole o negativo (60g -46.0%): capitale protetto fuori posizione.",
+        "invalidation": "Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."
+      },
+      {
+        "symbol": "XRP-EUR",
+        "name": "XRP · Bitvavo",
+        "pillar": "crypto",
+        "eligible": false,
+        "action": "ATTENDI",
+        "engine": "TSMOM 20/60",
+        "regime": "HIGH_VOL_STRESS",
+        "score": -0.637,
+        "vol": 0.7828,
+        "r20": -0.1803,
+        "r60": -0.4932,
+        "rsi": 24.87,
+        "stop_price": null,
+        "last_close": 0.6812,
+        "why": "Trend crypto debole o negativo (60g -49.3%): capitale protetto fuori posizione.",
+        "invalidation": "Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."
+      },
+      {
+        "symbol": "SOL-EUR",
+        "name": "SOL · Bitvavo",
+        "pillar": "crypto",
+        "eligible": false,
+        "action": "ATTENDI",
+        "engine": "TSMOM 20/60",
+        "regime": "HIGH_VOL_STRESS",
+        "score": -0.6068,
+        "vol": 0.8407,
+        "r20": -0.165,
+        "r60": -0.5046,
+        "rsi": 30.73,
+        "stop_price": null,
+        "last_close": 53.339,
+        "why": "Trend crypto debole o negativo (60g -50.5%): capitale protetto fuori posizione.",
+        "invalidation": "Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."
+      },
+      {
+        "symbol": "HYPE-EUR",
+        "name": "HYPE · Bitvavo",
+        "pillar": "crypto",
+        "eligible": false,
+        "action": "ATTENDI",
+        "engine": "TSMOM 20/60",
+        "regime": "HIGH_VOL_STRESS",
+        "score": -0.4021,
+        "vol": 0.8119,
+        "r20": -0.0242,
+        "r60": -0.321,
+        "rsi": 52.95,
+        "stop_price": null,
+        "last_close": 57.004,
+        "why": "Trend crypto debole o negativo (60g -32.1%): capitale protetto fuori posizione.",
+        "invalidation": "Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."
+      },
+      {
+        "symbol": "ADA-EUR",
+        "name": "ADA · Bitvavo",
+        "pillar": "crypto",
+        "eligible": false,
+        "action": "ATTENDI",
+        "engine": "TSMOM 20/60",
+        "regime": "HIGH_VOL_STRESS",
+        "score": -0.6525,
+        "vol": 0.8274,
+        "r20": -0.1646,
+        "r60": -0.5343,
+        "rsi": 30.47,
+        "stop_price": null,
+        "last_close": 0.1123,
+        "why": "Trend crypto debole o negativo (60g -53.4%): capitale protetto fuori posizione.",
+        "invalidation": "Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."
+      },
+      {
+        "symbol": "VWCE.DE",
+        "name": "FTSE All-World EUR",
+        "pillar": "stocks",
+        "eligible": true,
+        "action": "MANTIENI",
+        "engine": "Trend + Risk Parity",
+        "regime": "SIDEWAYS_LOW_VOL",
+        "score": 0.029,
+        "vol": 0.2431,
+        "r20": 0.0188,
+        "r60": 0.0126,
+        "rsi": 49.83,
+        "stop_price": 159.56,
+        "last_close": 168.96,
+        "why": "Azionario in trend superiore al monetario EUR (60g +1.3%, vol 24%).",
+        "invalidation": "Riduzione o uscita se perde slancio vs XEON o tocca stop €159.56."
+      },
+      {
+        "symbol": "SXR8.DE",
+        "name": "S&P 500 UCITS EUR",
+        "pillar": "stocks",
+        "eligible": true,
+        "action": "MANTIENI",
+        "engine": "Trend + Risk Parity",
+        "regime": "SIDEWAYS_LOW_VOL",
+        "score": 0.0752,
+        "vol": 0.2507,
+        "r20": 0.0155,
+        "r60": 0.0244,
+        "rsi": 48.68,
+        "stop_price": 687.84,
+        "last_close": 730.32,
+        "why": "Azionario in trend superiore al monetario EUR (60g +2.4%, vol 25%).",
+        "invalidation": "Riduzione o uscita se perde slancio vs XEON o tocca stop €687.84."
+      },
+      {
+        "symbol": "4GLD.DE",
+        "name": "Oro Fisico ETC EUR",
+        "pillar": "gold",
+        "eligible": false,
+        "action": "ATTENDI",
+        "engine": "All-Weather Trend",
+        "regime": "SIDEWAYS_LOW_VOL",
+        "score": -0.2561,
+        "vol": 0.3384,
+        "r20": -0.0493,
+        "r60": -0.0811,
+        "rsi": 47.89,
+        "stop_price": null,
+        "last_close": 111.33,
+        "why": "Oro laterale o debole rispetto al tasso EUR (60g -8.1%).",
+        "invalidation": "Ingresso su ripresa trend > monetario EUR."
+      },
+      {
+        "symbol": "XEON.DE",
+        "name": "Monetario EUR (€STR)",
+        "pillar": "cash",
+        "eligible": true,
+        "action": "MANTIENI",
+        "engine": "Safe Harbor (€STR)",
+        "regime": "CASH_YIELD",
+        "score": 0.0,
+        "vol": 0.005,
+        "r20": 0.0,
+        "r60": 0.0055332125925530605,
+        "rsi": 50.0,
+        "stop_price": null,
+        "last_close": 151.015,
+        "why": "Parcheggio remunerato al tasso monetario EUR per il capitale non allocato.",
+        "invalidation": "Riallocato automaticamente su nuovi segnali positivi."
+      }
+    ],
+    "target_weights": {
+      "BTC-EUR": 0.0,
+      "ETH-EUR": 0.0,
+      "XRP-EUR": 0.0,
+      "SOL-EUR": 0.0,
+      "HYPE-EUR": 0.0,
+      "ADA-EUR": 0.0,
+      "VWCE.DE": 0.4062,
+      "SXR8.DE": 0.3938,
+      "4GLD.DE": 0.0,
+      "XEON.DE": 0.2
+    },
+    "curve": [
+      {
+        "ts": 1602806400000,
+        "date": "2020-10-16",
+        "eq": 100.0
+      },
+      {
+        "ts": 1604966400000,
+        "date": "2020-11-10",
+        "eq": 102.0713
+      },
+      {
+        "ts": 1606953600000,
+        "date": "2020-12-03",
+        "eq": 103.4974
+      },
+      {
+        "ts": 1609286400000,
+        "date": "2020-12-30",
+        "eq": 104.4647
+      },
+      {
+        "ts": 1611619200000,
+        "date": "2021-01-26",
+        "eq": 107.9934
+      },
+      {
+        "ts": 1613606400000,
+        "date": "2021-02-18",
+        "eq": 109.8351
+      },
+      {
+        "ts": 1615766400000,
+        "date": "2021-03-15",
+        "eq": 111.2368
+      },
+      {
+        "ts": 1617926400000,
+        "date": "2021-04-09",
+        "eq": 116.0613
+      },
+      {
+        "ts": 1620086400000,
+        "date": "2021-05-04",
+        "eq": 119.4987
+      },
+      {
+        "ts": 1622160000000,
+        "date": "2021-05-28",
+        "eq": 120.6943
+      },
+      {
+        "ts": 1624320000000,
+        "date": "2021-06-22",
+        "eq": 121.7196
+      },
+      {
+        "ts": 1626307200000,
+        "date": "2021-07-15",
+        "eq": 125.6755
+      },
+      {
+        "ts": 1628467200000,
+        "date": "2021-08-09",
+        "eq": 125.2388
+      },
+      {
+        "ts": 1630454400000,
+        "date": "2021-09-01",
+        "eq": 130.7707
+      },
+      {
+        "ts": 1632441600000,
+        "date": "2021-09-24",
+        "eq": 122.1119
+      },
+      {
+        "ts": 1634601600000,
+        "date": "2021-10-19",
+        "eq": 129.6851
+      },
+      {
+        "ts": 1636588800000,
+        "date": "2021-11-11",
+        "eq": 137.2034
+      },
+      {
+        "ts": 1638748800000,
+        "date": "2021-12-06",
+        "eq": 132.6731
+      },
+      {
+        "ts": 1640822400000,
+        "date": "2021-12-30",
+        "eq": 134.8105
+      },
+      {
+        "ts": 1643068800000,
+        "date": "2022-01-25",
+        "eq": 129.7751
+      },
+      {
+        "ts": 1645056000000,
+        "date": "2022-02-17",
+        "eq": 128.6234
+      },
+      {
+        "ts": 1647216000000,
+        "date": "2022-03-14",
+        "eq": 134.3321
+      },
+      {
+        "ts": 1649203200000,
+        "date": "2022-04-06",
+        "eq": 135.997
+      },
+      {
+        "ts": 1651536000000,
+        "date": "2022-05-03",
+        "eq": 131.1263
+      },
+      {
+        "ts": 1653523200000,
+        "date": "2022-05-26",
+        "eq": 121.9638
+      },
+      {
+        "ts": 1655683200000,
+        "date": "2022-06-20",
+        "eq": 113.6469
+      },
+      {
+        "ts": 1657670400000,
+        "date": "2022-07-13",
+        "eq": 114.1172
+      },
+      {
+        "ts": 1659657600000,
+        "date": "2022-08-05",
+        "eq": 114.3547
+      },
+      {
+        "ts": 1661817600000,
+        "date": "2022-08-30",
+        "eq": 109.7962
+      },
+      {
+        "ts": 1663804800000,
+        "date": "2022-09-22",
+        "eq": 102.8262
+      },
+      {
+        "ts": 1665964800000,
+        "date": "2022-10-17",
+        "eq": 100.4716
+      },
+      {
+        "ts": 1667952000000,
+        "date": "2022-11-09",
+        "eq": 88.3184
+      },
+      {
+        "ts": 1669939200000,
+        "date": "2022-12-02",
+        "eq": 88.4029
+      },
+      {
+        "ts": 1672185600000,
+        "date": "2022-12-28",
+        "eq": 86.65
+      },
+      {
+        "ts": 1674172800000,
+        "date": "2023-01-20",
+        "eq": 90.0276
+      },
+      {
+        "ts": 1676332800000,
+        "date": "2023-02-14",
+        "eq": 90.0604
+      },
+      {
+        "ts": 1678320000000,
+        "date": "2023-03-09",
+        "eq": 88.1788
+      },
+      {
+        "ts": 1680480000000,
+        "date": "2023-04-03",
+        "eq": 95.0027
+      },
+      {
+        "ts": 1682640000000,
+        "date": "2023-04-28",
+        "eq": 95.5766
+      },
+      {
+        "ts": 1684886400000,
+        "date": "2023-05-24",
+        "eq": 94.712
+      },
+      {
+        "ts": 1686873600000,
+        "date": "2023-06-16",
+        "eq": 95.8484
+      },
+      {
+        "ts": 1689033600000,
+        "date": "2023-07-11",
+        "eq": 95.2329
+      },
+      {
+        "ts": 1691020800000,
+        "date": "2023-08-03",
+        "eq": 95.0798
+      },
+      {
+        "ts": 1693180800000,
+        "date": "2023-08-28",
+        "eq": 91.7148
+      },
+      {
+        "ts": 1695168000000,
+        "date": "2023-09-20",
+        "eq": 90.7157
+      },
+      {
+        "ts": 1697155200000,
+        "date": "2023-10-13",
+        "eq": 88.8872
+      },
+      {
+        "ts": 1699315200000,
+        "date": "2023-11-07",
+        "eq": 98.7249
+      },
+      {
+        "ts": 1701302400000,
+        "date": "2023-11-30",
+        "eq": 102.9096
+      },
+      {
+        "ts": 1703635200000,
+        "date": "2023-12-27",
+        "eq": 115.931
+      },
+      {
+        "ts": 1705881600000,
+        "date": "2024-01-22",
+        "eq": 112.616
+      },
+      {
+        "ts": 1707868800000,
+        "date": "2024-02-14",
+        "eq": 121.2352
+      },
+      {
+        "ts": 1709856000000,
+        "date": "2024-03-08",
+        "eq": 131.5447
+      },
+      {
+        "ts": 1712188800000,
+        "date": "2024-04-04",
+        "eq": 133.3059
+      },
+      {
+        "ts": 1714348800000,
+        "date": "2024-04-29",
+        "eq": 132.5489
+      },
+      {
+        "ts": 1716422400000,
+        "date": "2024-05-23",
+        "eq": 134.5485
+      },
+      {
+        "ts": 1718582400000,
+        "date": "2024-06-17",
+        "eq": 135.3391
+      },
+      {
+        "ts": 1720569600000,
+        "date": "2024-07-10",
+        "eq": 134.7262
+      },
+      {
+        "ts": 1722556800000,
+        "date": "2024-08-02",
+        "eq": 129.1614
+      },
+      {
+        "ts": 1724716800000,
+        "date": "2024-08-27",
+        "eq": 129.4288
+      },
+      {
+        "ts": 1726704000000,
+        "date": "2024-09-19",
+        "eq": 132.5702
+      },
+      {
+        "ts": 1728864000000,
+        "date": "2024-10-14",
+        "eq": 138.4595
+      },
+      {
+        "ts": 1730851200000,
+        "date": "2024-11-06",
+        "eq": 144.0726
+      },
+      {
+        "ts": 1732838400000,
+        "date": "2024-11-29",
+        "eq": 152.8666
+      },
+      {
+        "ts": 1735257600000,
+        "date": "2024-12-27",
+        "eq": 152.4451
+      },
+      {
+        "ts": 1737590400000,
+        "date": "2025-01-23",
+        "eq": 157.9411
+      },
+      {
+        "ts": 1739750400000,
+        "date": "2025-02-17",
+        "eq": 159.6939
+      },
+      {
+        "ts": 1741737600000,
+        "date": "2025-03-12",
+        "eq": 148.6026
+      },
+      {
+        "ts": 1743724800000,
+        "date": "2025-04-04",
+        "eq": 144.322
+      },
+      {
+        "ts": 1746144000000,
+        "date": "2025-05-02",
+        "eq": 143.6382
+      },
+      {
+        "ts": 1748304000000,
+        "date": "2025-05-27",
+        "eq": 158.8166
+      },
+      {
+        "ts": 1750291200000,
+        "date": "2025-06-19",
+        "eq": 154.3098
+      },
+      {
+        "ts": 1752451200000,
+        "date": "2025-07-14",
+        "eq": 162.2216
+      },
+      {
+        "ts": 1754438400000,
+        "date": "2025-08-06",
+        "eq": 159.5378
+      },
+      {
+        "ts": 1756425600000,
+        "date": "2025-08-29",
+        "eq": 160.4455
+      },
+      {
+        "ts": 1758585600000,
+        "date": "2025-09-23",
+        "eq": 164.8099
+      },
+      {
+        "ts": 1760572800000,
+        "date": "2025-10-16",
+        "eq": 171.4927
+      },
+      {
+        "ts": 1762819200000,
+        "date": "2025-11-11",
+        "eq": 172.3164
+      },
+      {
+        "ts": 1764806400000,
+        "date": "2025-12-04",
+        "eq": 173.1446
+      },
+      {
+        "ts": 1767571200000,
+        "date": "2026-01-05",
+        "eq": 176.7318
+      },
+      {
+        "ts": 1769558400000,
+        "date": "2026-01-28",
+        "eq": 180.9072
+      },
+      {
+        "ts": 1771545600000,
+        "date": "2026-02-20",
+        "eq": 175.3908
+      },
+      {
+        "ts": 1773792000000,
+        "date": "2026-03-18",
+        "eq": 185.5799
+      },
+      {
+        "ts": 1776124800000,
+        "date": "2026-04-14",
+        "eq": 188.9891
+      },
+      {
+        "ts": 1778198400000,
+        "date": "2026-05-08",
+        "eq": 196.7615
+      },
+      {
+        "ts": 1780358400000,
+        "date": "2026-06-02",
+        "eq": 203.225
+      },
+      {
+        "ts": 1782345600000,
+        "date": "2026-06-25",
+        "eq": 196.5149
+      },
+      {
+        "ts": 1784505600000,
+        "date": "2026-07-20",
+        "eq": 196.2604
+      },
+      {
+        "ts": 1786492800000,
+        "date": "2026-08-12",
+        "eq": 194.1965
+      },
+      {
+        "ts": 1788480000000,
+        "date": "2026-09-04",
+        "eq": 208.1262
+      },
+      {
+        "ts": 1790640000000,
+        "date": "2026-09-29",
+        "eq": 212.9343
+      },
+      {
+        "ts": 1792627200000,
+        "date": "2026-10-22",
+        "eq": 207.9524
+      },
+      {
+        "ts": 1794787200000,
+        "date": "2026-11-16",
+        "eq": 204.9905
+      },
+      {
+        "ts": 1796342400000,
+        "date": "2026-12-04",
+        "eq": 204.5055
+      }
+    ],
+    "bench_curve": [
+      100.1192,
+      101.0224,
+      102.578,
+      103.5715,
+      106.1727,
+      107.1308,
+      107.577,
+      109.7323,
+      109.2674,
+      110.2105,
+      112.1715,
+      114.1077,
+      115.4005,
+      116.2069,
+      115.2095,
+      116.5083,
+      119.3964,
+      118.4296,
+      120.8003,
+      114.1657,
+      114.7501,
+      111.0354,
+      115.543,
+      112.8567,
+      109.7022,
+      104.1313,
+      108.2178,
+      113.3356,
+      111.4142,
+      107.3289,
+      104.9382,
+      106.0918,
+      109.5391,
+      104.4106,
+      107.558,
+      109.7773,
+      108.473,
+      109.1378,
+      108.9587,
+      109.5639,
+      113.3974,
+      111.7449,
+      113.392,
+      112.8808,
+      114.1427,
+      112.8148,
+      112.571,
+      114.7392,
+      118.3553,
+      119.6862,
+      122.7051,
+      125.008,
+      126.8054,
+      125.5785,
+      128.3249,
+      130.1008,
+      132.2958,
+      127.5858,
+      131.2059,
+      133.1631,
+      136.6516,
+      137.4384,
+      141.1873,
+      140.5403,
+      143.0857,
+      144.8006,
+      134.5043,
+      126.9891,
+      133.0713,
+      136.8259,
+      135.8881,
+      138.7221,
+      140.6406,
+      142.1479,
+      145.4896,
+      147.4859,
+      150.0104,
+      149.5525,
+      151.4982,
+      151.7531,
+      154.0029,
+      151.2157,
+      153.9655,
+      160.0629,
+      165.3633,
+      165.0012,
+      164.6056,
+      168.1926,
+      167.3691,
+      167.865,
+      168.2586,
+      168.0326,
+      168.19
+    ],
+    "experiment_id": "97a0e818d28f0411f306d3539310f1946ce67dcf3e1e4875c0ffe5e1c05e8eae"
+  },
+  "universe_scanner": {
+    "total_active_eur_non_stable": 416,
+    "qualified_above_volume_floor": 21,
+    "min_quote_volume_eur": 2000000.0,
+    "selected_markets": [
+      "BTC-EUR",
+      "ETH-EUR",
+      "XRP-EUR",
+      "SOL-EUR",
+      "HYPE-EUR",
+      "ADA-EUR"
+    ],
+    "top_candidates": [
+      {
+        "market": "BTC-EUR",
+        "volume_eur_24h": 363680705.58,
+        "last_eur": 39372.0
+      },
+      {
+        "market": "ETH-EUR",
+        "volume_eur_24h": 90618455.0,
+        "last_eur": 1192.61
+      },
+      {
+        "market": "XRP-EUR",
+        "volume_eur_24h": 76932914.82,
+        "last_eur": 0.65934
+      },
+      {
+        "market": "SOL-EUR",
+        "volume_eur_24h": 75793747.19,
+        "last_eur": 50.274
+      },
+      {
+        "market": "HYPE-EUR",
+        "volume_eur_24h": 36700110.74,
+        "last_eur": 52.71
+      },
+      {
+        "market": "ADA-EUR",
+        "volume_eur_24h": 16293043.27,
+        "last_eur": 0.10811
+      },
+      {
+        "market": "SUI-EUR",
+        "volume_eur_24h": 12741578.12,
+        "last_eur": 0.49002
+      },
+      {
+        "market": "NEAR-EUR",
+        "volume_eur_24h": 10677331.81,
+        "last_eur": 2.3738
+      },
+      {
+        "market": "TAO-EUR",
+        "volume_eur_24h": 8750524.92,
+        "last_eur": 127.81
+      },
+      {
+        "market": "LINK-EUR",
+        "volume_eur_24h": 7403235.97,
+        "last_eur": 6.4513
+      }
+    ]
+  },
+  "live_paper": {
+    "total_equity_eur": 99.97,
+    "drift_summary": "OK",
+    "sleeves": [
+      {
+        "account_id": "paper-btc-eur-1d",
+        "market": "BTC-EUR",
+        "strategy": "vol_managed_trend",
+        "equity_eur": 50.0,
+        "exposure_pct": "0.00",
+        "bars_processed": 0,
+        "fills": 0,
+        "drift_status": "OK"
+      },
+      {
+        "account_id": "paper-eth-eur-1d",
+        "market": "ETH-EUR",
+        "strategy": "vol_managed_trend",
+        "equity_eur": 50.0,
+        "exposure_pct": "0.00",
+        "bars_processed": 0,
+        "fills": 0,
+        "drift_status": "OK"
+      }
+    ],
+    "global_portfolio": {
+      "version": "proora-v2.0-paper-only",
+      "mode": "PAPER_ONLY",
+      "live_trading_allowed": false,
+      "account_id": "global-paper-main",
+      "starting_cash_eur": 100.0,
+      "equity_eur": 99.97,
+      "cash_eur": 0.0,
+      "total_return_pct": -0.03,
+      "daily_return_pct": -0.5,
+      "peak_equity_eur": 100.48,
+      "current_dd_pct": 0.5,
+      "max_close_dd_pct": 0.5,
+      "max_intrabar_dd_pct": 0.61,
+      "fees_cum_eur": 0.0642,
+      "trade_count": 2,
+      "days_live": 5,
+      "target_days_live": 90,
+      "last_bar_ms": 1796342400000,
+      "last_bar_date": "2026-12-04",
+      "live_pillar_weights_pct": {
+        "cash": 59.7,
+        "crypto": 0.0,
+        "gold": 0.0,
+        "stocks": 40.3
+      },
+      "live_pillar_eur": {
+        "cash": 59.64,
+        "gold": 0.0,
+        "stocks": 40.33,
+        "crypto": 0.0
+      },
+      "macro_word": "SELETTIVO",
+      "emergency_halt": false,
+      "drift_status": "OK",
+      "chain_tip": "4f629b2ee5ef525bed79e9cc99522fb5519504a0ba7f0065484fe92a84d0c1e2",
+      "positions": [
+        {
+          "symbol": "SXR8.DE",
+          "name": "S&P 500 UCITS EUR",
+          "pillar": "stocks",
+          "quantity": 0.055217,
+          "price_eur": 730.32,
+          "value_eur": 40.33,
+          "weight_pct": 40.3
+        },
+        {
+          "symbol": "XEON.DE",
+          "name": "Monetario EUR (€STR)",
+          "pillar": "cash",
+          "quantity": 0.394961,
+          "price_eur": 151.01,
+          "value_eur": 59.64,
+          "weight_pct": 59.7
+        }
+      ],
+      "recent_trades": [
+        {
+          "date": "2026-12-01",
+          "symbol": "XEON.DE",
+          "pillar": "cash",
+          "side": "BUY",
+          "quantity": 0.394961,
+          "fill_price": 150.99,
+          "gross_eur": 59.64,
+          "fee_eur": 0.0239,
+          "reason": "Allocazione iniziale"
+        },
+        {
+          "date": "2026-12-01",
+          "symbol": "SXR8.DE",
+          "pillar": "stocks",
+          "side": "BUY",
+          "quantity": 0.055217,
+          "fill_price": 729.84,
+          "gross_eur": 40.3,
+          "fee_eur": 0.0403,
+          "reason": "Allocazione iniziale"
+        }
+      ],
+      "live_curve": [
+        {
+          "date": "2026-11-30",
+          "eq": 100.0
+        },
+        {
+          "date": "2026-12-01",
+          "eq": 100.2452
+        },
+        {
+          "date": "2026-12-02",
+          "eq": 100.3475
+        },
+        {
+          "date": "2026-12-03",
+          "eq": 100.477
+        },
+        {
+          "date": "2026-12-04",
+          "eq": 99.9711
+        }
+      ]
+    }
+  },
+  "integrity": {
+    "sqlite_integrity": "ok",
+    "sqlite_sha256": "a980350624437648d6289e99d92414b649bf38e8f7d9cf44b71c42bbd1a7f833",
+    "gz_sha256": "94f88cb6baca0d7896ab8b8a662f713b5d0b068ada398313e20650957a4b0290",
+    "global_chain_tip": "4f629b2ee5ef525bed79e9cc99522fb5519504a0ba7f0065484fe92a84d0c1e2"
+  }
+}
