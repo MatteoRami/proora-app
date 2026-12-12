@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05090f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>PROORA — Kinetic Compass</title>
+<style>
+:root {
+  --bg: #03060a;
+  --bg2: #0a1421;
+  --surface: rgba(14, 24, 38, 0.78);
+  --surface-strong: #0e1928;
+  --line: rgba(188, 208, 232, 0.10);
+  --line-bright: rgba(212, 184, 114, 0.34);
+  --ivory: #f4f1ea;
+  --muted: #8ea0b5;
+  --dim: #5e7289;
+  --gold: #d4b872;
+  --sage: #58c293;
+  --sky: #6da7d9;
+  --slate: #7992ad;
+  --rose: #d97b7b;
+  --radius: 22px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(120% 58% at 50% -10%, #10243a 0%, #060d16 48%, #03060a 100%);
+  background-attachment: fixed;
+  color: var(--ivory);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.app {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 18px 18px calc(92px + var(--safe-bottom));
+}
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #10243a, #060d17);
+  border: 1px solid rgba(212, 184, 114, 0.30);
+  display: grid;
+  place-items: center;
+}
+.brand-name {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  color: var(--ivory);
+}
+.paper-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(212, 184, 114, 0.09);
+  border: 1px solid rgba(212, 184, 114, 0.25);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+/* Views */
+.view { display: none; animation: fadeIn 220ms ease; }
+.view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Compass hero */
+.compass-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 6px;
+}
+.compass-stage {
+  position: relative;
+  width: 268px;
+  height: 268px;
+  display: grid;
+  place-items: center;
+}
+.compass-svg {
+  width: 268px;
+  height: 268px;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.ring-track {
+  fill: none;
+  stroke: rgba(142, 160, 181, 0.11);
+  stroke-width: 14;
+}
+.ring-arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  cursor: pointer;
+  transition: stroke-width 220ms ease, opacity 220ms ease;
+}
+.ring-arc.selected { stroke-width: 19; }
+.ring-arc.dimmed { opacity: 0.35; }
+.compass-center {
+  position: absolute;
+  inset: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(18, 34, 54, 0.85), rgba(5, 10, 17, 0.94));
+  border: 1px solid rgba(188, 208, 232, 0.10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  cursor: pointer;
+}
+.center-chip {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.center-val {
+  font-size: 32px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+.center-word {
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.center-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 150px;
+  line-height: 1.3;
+}
+
+/* Pillar pills */
+.pillars-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin: 14px 0 18px;
+}
+.pillar-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 10px 6px;
+  text-align: center;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 160ms ease;
+}
+.pillar-btn.active {
+  border-color: var(--line-bright);
+  background: rgba(21, 36, 56, 0.92);
+  transform: translateY(-1px);
+}
+.p-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+}
+.p-name {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-pct {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Voice card (3-Question switcher) */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  margin-bottom: 14px;
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: rgba(3, 7, 13, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.seg button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 560;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+.seg button.active {
+  background: rgba(212, 184, 114, 0.14);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 1px rgba(212, 184, 114, 0.28);
+}
+.voice-title {
+  font-size: 18px;
+  font-weight: 580;
+  line-height: 1.32;
+  color: var(--ivory);
+  margin: 0 0 8px;
+}
+.voice-body {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Quiet expandable quant drawer */
+.drawer-toggle {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 520;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.drawer-toggle:active { background: rgba(255,255,255,0.03); }
+.drawer-panel {
+  display: none;
+  margin-top: 12px;
+}
+.drawer-panel.open { display: block; animation: fadeIn 200ms ease; }
+
+/* Charts & clean stat rows */
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+.kv {
+  background: rgba(4, 9, 16, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+.kv-k { font-size: 10.5px; color: var(--dim); letter-spacing: 0.05em; text-transform: uppercase; }
+.kv-v { margin-top: 4px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart-box {
+  background: rgba(4, 9, 16, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.chart-svg { width: 100%; height: 110px; display: block; }
+
+/* Universo list */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 16px 4px 10px;
+}
+.asset-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.asset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.asset-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.asset-title { font-size: 14.5px; font-weight: 580; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.asset-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.asset-right { text-align: right; flex-shrink: 0; }
+.asset-weight { font-size: 14.5px; font-weight: 620; font-variant-numeric: tabular-nums; }
+.asset-tag { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.passport {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.asset-card.expanded .passport { display: block; }
+.pass-line { display: flex; justify-content: space-between; margin-bottom: 5px; gap: 10px; }
+.pass-line span:last-child { color: var(--ivory); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Controllo rows */
+.ctrl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  gap: 10px;
+}
+.ctrl-row:last-child { border-bottom: 0; }
+.ctrl-k { color: var(--muted); }
+.ctrl-v { color: var(--ivory); font-weight: 550; text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--gold); word-break: break-all; }
+.note-box {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  background: rgba(212, 184, 114, 0.06);
+  border: 1px solid rgba(212, 184, 114, 0.18);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(12px + var(--safe-bottom));
+  width: min(424px, calc(100vw - 28px));
+  background: rgba(9, 17, 28, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(188, 208, 232, 0.13);
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6px;
+  z-index: 20;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.nav-btn {
+  background: transparent;
+  border: 0;
+  color: var(--dim);
+  padding: 9px 4px;
+  border-radius: 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+.nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.nav-btn.active {
+  color: var(--ivory);
+  background: rgba(212, 184, 114, 0.13);
+}
+.nav-btn.active svg { stroke: var(--gold); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 512 512">
+          <path d="M168 400 V112 H288 C354 112 394 150 394 208 C394 266 354 304 288 304 H216 V400 Z M216 160 V256 H284 C318 256 342 238 342 208 C342 178 318 160 284 160 Z" fill="#f4f1ea"/>
+          <circle cx="348" cy="208" r="20" fill="#d4b872"/>
+        </svg>
+      </div>
+      <span class="brand-name">PROORA</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button id="installBtn" class="paper-pill" style="display:none;cursor:pointer;background:rgba(212,184,114,0.22);color:var(--ivory)">+ Installa</button>
+      <span class="paper-pill" id="modeBadge">PAPER ONLY</span>
+    </div>
+  </header>
+
+  <!-- VIEW 1: BUSSOLA (Calm, zero clutter) -->
+  <section id="view-bussola" class="view active">
+    <div class="compass-wrap">
+      <div class="compass-stage">
+        <svg class="compass-svg" viewBox="0 0 260 260" id="compassSvg" aria-label="Allocazione Globale PROORA">
+          <circle class="ring-track" cx="130" cy="130" r="106"></circle>
+          <g id="ringArcs"></g>
+        </svg>
+        <div class="compass-center" id="compassCenter" title="Tocca per vista totale">
+          <div class="center-chip" id="centerChip">DIFESA ATTIVA</div>
+          <div class="center-val" id="centerVal">€100,00</div>
+          <div class="center-word" id="centerWord">PROTETTO</div>
+          <div class="center-sub" id="centerSub">Tocca un arco per esplorare</div>
+        </div>
+      </div>
+
+      <div class="pillars-row" id="pillarsRow"></div>
+    </div>
+
+    <div class="card">
+      <div class="seg" role="tablist">
+        <button class="active" data-q="action" role="tab">Azione</button>
+        <button data-q="why" role="tab">Motivo</button>
+        <button data-q="trigger" role="tab">Svolta</button>
+      </div>
+      <h2 class="voice-title" id="voiceTitle">Caricamento...</h2>
+      <p class="voice-body" id="voiceBody"></p>
+    </div>
+
+    <button class="drawer-toggle" id="quantToggle" aria-expanded="false">
+      <span>Apri numeri completi &amp; verifica Skeptic</span>
+      <span id="quantArrow">▾</span>
+    </button>
+    <div class="drawer-panel" id="quantPanel">
+      <div class="card" style="margin-top:0">
+        <div class="chart-box">
+          <div class="chart-head">
+            <span id="chartTitle">Curva Agente Globale (oro) vs 60/40 (grigio)</span>
+            <span id="chartSpan"></span>
+          </div>
+          <svg class="chart-svg" id="equitySvg" viewBox="0 0 360 110" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="kv-grid" id="quantGrid"></div>
+        <div class="ctrl-row">
+          <span class="ctrl-k">Stress Costi 1x / 2x / 3x</span>
+          <span class="ctrl-v" id="stressLine">—</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-k">Verdetto Skeptic</span>
+          <span class="ctrl-v" id="verdictLine">—</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-k">Benchmark 60/40 vs XEON</span>
+          <span class="ctrl-v" id="benchLine">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: UNIVERSO -->
+  <section id="view-universo" class="view">
+    <div class="card" style="padding:15px 16px">
+      <div style="font-size:13px;color:var(--ivory);font-weight:580" id="scannerHeadline">Radar Mercati Globali</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45" id="scannerSub"></div>
+    </div>
+    <div id="universeList"></div>
+  </section>
+
+  <!-- VIEW 3: CONTROLLO -->
+  <section id="view-controllo" class="view">
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Portafoglio Live 4 Pilastri (PAPER)</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+        <span style="font-size:12px;color:var(--muted)" id="ctrlDaysLabel">Giorno 1 / 90</span>
+        <span style="font-size:12px;font-weight:600;color:var(--gold)" id="ctrlRetLabel">0,0%</span>
+      </div>
+      <div style="height:6px;border-radius:999px;background:rgba(142,160,181,0.14);overflow:hidden;margin-bottom:14px">
+        <div id="ctrlProgressBar" style="height:100%;width:2%;border-radius:999px;background:linear-gradient(90deg,#d4b872,#58c293);transition:width 300ms ease"></div>
+      </div>
+      <div class="ctrl-row"><span class="ctrl-k">Equity Live (4 Pilastri)</span><span class="ctrl-v" id="ctrlLiveEq">€100,00</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Variazione giornaliera</span><span class="ctrl-v" id="ctrlDailyRet">0,00%</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Max Drawdown Live</span><span class="ctrl-v" id="ctrlLiveDd">0,00%</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Commissioni simulate cum.</span><span class="ctrl-v" id="ctrlLiveFees">€0,00</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Drift Guard Live</span><span class="ctrl-v" id="ctrlDrift">OK</span></div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Diario Operazioni PAPER</div>
+      <div id="ctrlTrades"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Sicurezza &amp; Garanzie</div>
+      <div class="ctrl-row"><span class="ctrl-k">Modalità operativa</span><span class="ctrl-v" style="color:var(--gold)">PAPER ONLY (0 ordini reali)</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Profilo di rischio</span><span class="ctrl-v">Adaptive Gear (vol 36%, spot 1x)</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Auto-promozione modelli</span><span class="ctrl-v">DISATTIVATA (revisione umana)</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Costo infrastruttura</span><span class="ctrl-v">€0 / mese (GitHub Actions)</span></div>
+      <div class="ctrl-row"><span class="ctrl-k">Ultimo aggiornamento UTC</span><span class="ctrl-v" id="ctrlUpdated">—</span></div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" style="margin-top:0">Integrità Crittografica</div>
+      <div class="ctrl-row"><span class="ctrl-k">SQLite Integrity</span><span class="ctrl-v" id="ctrlSqlite">ok</span></div>
+      <div style="margin-top:10px">
+        <div class="ctrl-k" style="font-size:11px;margin-bottom:4px">Catena Ledger 4-Pilastri (SHA-256)</div>
+        <div class="mono" id="ctrlChain">—</div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="ctrl-k" style="font-size:11px;margin-bottom:4px">SHA-256 Snapshot SQLite</div>
+        <div class="mono" id="ctrlHash">—</div>
+      </div>
+    </div>
+
+    <div class="note-box" id="ctrlDisclaimer">
+      Nota scientifica: profilo Adaptive Gear spot 1x (zero leva; cap Crypto 85% Top-3 / max 40% per coin, Azioni 80%, Oro 45%, resto su XEON.DE). Lo scanner Bitvavo seleziona i mercati liquidi odierni: su altcoin giovani il test storico può includere survivorship bias; il nucleo BTC/ETH resta verificato separatamente.
+    </div>
+  </section>
+</div>
+
+<nav class="bottom-nav" aria-label="Navigazione principale">
+  <button class="nav-btn active" data-view="bussola">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+    <span>Bussola</span>
+  </button>
+  <button class="nav-btn" data-view="universo">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+    <span>Universo</span>
+  </button>
+  <button class="nav-btn" data-view="controllo">
+    <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.8-3 7.8-7 9-4-1.2-7-4.2-7-9V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
+    <span>Controllo</span>
+  </button>
+</nav>
+
+<script>
+window.__PROORA_DATA__ = {"version":"proora-v2.0-paper-only","mode":"PAPER_ONLY","live_trading_allowed":false,"generated_at_utc":"2026-12-12 00:45 UTC","updated_date_short":"12 Dec","global_agent":{"version":"proora-v2.0-paper-only","mode":"PAPER_ONLY","live_trading_allowed":false,"automatic_promotion_allowed":false,"evaluation_label":"GLOBAL_MULTI_ASSET_V25_LIVE","cost_scenarios":{"1x":{"bars":1566,"start_date":"2020-10-16","end_date":"2026-12-10","ending_equity_eur":200.438,"liquidation_equity_eur":200.1667,"liquidation_return_pct":100.167,"cagr_pct":11.815,"max_close_dd_pct":38.268,"max_intrabar_dd_pct":39.906,"sharpe_ann":0.797,"sortino_ann":1.121,"calmar":0.296,"deflated_sharpe_prob":0.8205,"trade_count":325,"total_friction_eur":25.8216},"2x":{"bars":1566,"start_date":"2020-10-16","end_date":"2026-12-10","ending_equity_eur":164.4189,"liquidation_equity_eur":163.9736,"liquidation_return_pct":63.974,"cagr_pct":8.283,"max_close_dd_pct":42.305,"max_intrabar_dd_pct":43.002,"sharpe_ann":0.59,"sortino_ann":0.819,"calmar":0.193,"deflated_sharpe_prob":0.66,"trade_count":325,"total_friction_eur":46.1567},"3x":{"bars":1566,"start_date":"2020-10-16","end_date":"2026-12-10","ending_equity_eur":133.9774,"liquidation_equity_eur":133.4331,"liquidation_return_pct":33.433,"cagr_pct":4.751,"max_close_dd_pct":47.081,"max_intrabar_dd_pct":47.894,"sharpe_ann":0.377,"sortino_ann":0.516,"calmar":0.099,"deflated_sharpe_prob":0.4558,"trade_count":329,"total_friction_eur":62.4278}},"benchmark_60_40":{"liquidation_return_pct":65.474,"cagr_pct":8.442,"max_intrabar_dd_pct":17.097,"sharpe_ann":0.866,"calmar":0.494},"benchmark_xeon":{"liquidation_return_pct":10.853,"cagr_pct":1.672,"max_intrabar_dd_pct":1.28,"sharpe_ann":6.654,"calmar":1.306},"skeptic_verdict":"NO_GO_RESEARCH","skeptic_failures":["intrabar_dd_exceeds_38pct","does_not_beat_60_40_risk_adjusted"],"pillar_weights_pct":{"cash":20.0,"gold":0.0,"stocks":80.0,"crypto":0.0},"macro_chip":"ROTAZIONE TRADIZIONALE","macro_word":"SELETTIVO","voice_main":"Fuori dalle Crypto, attivo su Azioni e Difesa.","voice_sub":"Crypto in fase debole (0% allocato); capitale distribuito tra Azioni (80%), Oro (0%) e Monetario EUR (20%).","why_long":"Ampiezza attuale: 0/6 crypto e 1/2 indici azionari superano il rendimento del Monetario EUR con trend confermato. Ogni peso è scalato in modo inverso alla volatilità.","next_trigger":"Rientro o rotazione solo quando un asset supera la soglia di trend netto oltre il monetario EUR (o pullback ipervenduto sano su azionario); uscite di sicurezza immediate su rottura trend o stress di volatilità.","signals":[{"symbol":"BTC-EUR","name":"BTC · Bitvavo","pillar":"crypto","eligible":false,"action":"ATTENDI","engine":"TSMOM 20/60","regime":"HIGH_VOL_STRESS","score":-0.5018,"vol":0.8418,"r20":-0.1888,"r60":-0.4169,"rsi":27.86,"stop_price":null,"last_close":43562.0,"why":"Trend crypto debole o negativo (60g -41.7%): capitale protetto fuori posizione.","invalidation":"Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."},{"symbol":"ETH-EUR","name":"ETH · Bitvavo","pillar":"crypto","eligible":false,"action":"ATTENDI","engine":"TSMOM 20/60","regime":"HIGH_VOL_STRESS","score":-0.5299,"vol":0.7749,"r20":-0.0898,"r60":-0.405,"rsi":33.37,"stop_price":null,"last_close":1346.0,"why":"Trend crypto debole o negativo (60g -40.5%): capitale protetto fuori posizione.","invalidation":"Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."},{"symbol":"SOL-EUR","name":"SOL · Bitvavo","pillar":"crypto","eligible":false,"action":"ATTENDI","engine":"TSMOM 20/60","regime":"HIGH_VOL_STRESS","score":-0.5103,"vol":0.9077,"r20":-0.1413,"r60":-0.4576,"rsi":32.42,"stop_price":null,"last_close":53.856,"why":"Trend crypto debole o negativo (60g -45.8%): capitale protetto fuori posizione.","invalidation":"Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."},{"symbol":"XRP-EUR","name":"XRP · Bitvavo","pillar":"crypto","eligible":false,"action":"ATTENDI","engine":"TSMOM 20/60","regime":"HIGH_VOL_STRESS","score":-0.5416,"vol":0.7916,"r20":-0.1252,"r60":-0.4231,"rsi":28.45,"stop_price":null,"last_close":0.7257,"why":"Trend crypto debole o negativo (60g -42.3%): capitale protetto fuori posizione.","invalidation":"Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."},{"symbol":"HYPE-EUR","name":"HYPE · Bitvavo","pillar":"crypto","eligible":false,"action":"ATTENDI","engine":"TSMOM 20/60","regime":"HIGH_VOL_STRESS","score":-0.3125,"vol":0.9019,"r20":0.0059,"r60":-0.2763,"rsi":48.85,"stop_price":null,"last_close":55.956,"why":"Trend crypto debole o negativo (60g -27.6%): capitale protetto fuori posizione.","invalidation":"Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."},{"symbol":"ADA-EUR","name":"ADA · Bitvavo","pillar":"crypto","eligible":false,"action":"ATTENDI","engine":"TSMOM 20/60","regime":"HIGH_VOL_STRESS","score":-0.6025,"vol":0.8171,"r20":-0.1147,"r60":-0.4867,"rsi":29.45,"stop_price":null,"last_close":0.1155,"why":"Trend crypto debole o negativo (60g -48.7%): capitale protetto fuori posizione.","invalidation":"Rientro solo se momentum 60g supera +4% e 20g torna positivo fuori stress."},{"symbol":"VWCE.DE","name":"FTSE All-World EUR","pillar":"stocks","eligible":false,"action":"ESCI","engine":"Trend / Mean-Rev","regime":"SIDEWAYS_LOW_VOL","score":-0.0813,"vol":0.2481,"r20":-0.0362,"r60":-0.0146,"rsi":59.21,"stop_price":null,"last_close":165.22,"why":"Nessun vantaggio netto rispetto al monetario EUR (60g -1.5%).","invalidation":"Ingresso solo su trend > monetario EUR o eccesso ipervenduto sano."},{"symbol":"SXR8.DE","name":"S&P 500 UCITS EUR","pillar":"stocks","eligible":true,"action":"MANTIENI","engine":"Trend + Risk Parity","regime":"SIDEWAYS_LOW_VOL","score":-0.0426,"vol":0.2551,"r20":-0.0431,"r60":-0.0052,"rsi":56.99,"stop_price":676.34,"last_close":713.34,"why":"Azionario in trend superiore al monetario EUR (60g -0.5%, vol 26%).","invalidation":"Riduzione o uscita se perde slancio vs XEON o tocca stop €676.34."},{"symbol":"4GLD.DE","name":"Oro Fisico ETC EUR","pillar":"gold","eligible":false,"action":"ATTENDI","engine":"All-Weather Trend","regime":"SIDEWAYS_LOW_VOL","score":-0.2833,"vol":0.3347,"r20":-0.0108,"r60":-0.0892,"rsi":65.17,"stop_price":null,"last_close":111.26,"why":"Oro laterale o debole rispetto al tasso EUR (60g -8.9%).","invalidation":"Ingresso su ripresa trend > monetario EUR."},{"symbol":"XEON.DE","name":"Monetario EUR (€STR)","pillar":"cash","eligible":true,"action":"MANTIENI","engine":"Safe Harbor (€STR)","regime":"CASH_YIELD","score":0.0,"vol":0.005,"r20":0.0,"r60":0.005611769404872782,"rsi":50.0,"stop_price":null,"last_close":151.063,"why":"Parcheggio remunerato al tasso monetario EUR per il capitale non allocato.","invalidation":"Riallocato automaticamente su nuovi segnali positivi."}],"target_weights":{"BTC-EUR":0.0,"ETH-EUR":0.0,"SOL-EUR":0.0,"XRP-EUR":0.0,"HYPE-EUR":0.0,"ADA-EUR":0.0,"VWCE.DE":0.0,"SXR8.DE":0.8,"4GLD.DE":0.0,"XEON.DE":0.2},"curve":[{"ts":1602806400000,"date":"2020-10-16","eq":100.0},{"ts":1604966400000,"date":"2020-11-10","eq":102.0713},{"ts":1606953600000,"date":"2020-12-03","eq":103.4974},{"ts":1609286400000,"date":"2020-12-30","eq":104.4647},{"ts":1611619200000,"date":"2021-01-26","eq":107.9934},{"ts":1613606400000,"date":"2021-02-18","eq":109.8351},{"ts":1615766400000,"date":"2021-03-15","eq":111.2368},{"ts":1617926400000,"date":"2021-04-09","eq":116.0613},{"ts":1620086400000,"date":"2021-05-04","eq":119.4987},{"ts":1622160000000,"date":"2021-05-28","eq":120.6943},{"ts":1624320000000,"date":"2021-06-22","eq":121.7196},{"ts":1626307200000,"date":"2021-07-15","eq":125.6755},{"ts":1628467200000,"date":"2021-08-09","eq":125.2388},{"ts":1630454400000,"date":"2021-09-01","eq":130.7707},{"ts":1632441600000,"date":"2021-09-24","eq":122.1119},{"ts":1634601600000,"date":"2021-10-19","eq":129.6851},{"ts":1636588800000,"date":"2021-11-11","eq":137.2034},{"ts":1638748800000,"date":"2021-12-06","eq":132.6731},{"ts":1640822400000,"date":"2021-12-30","eq":134.8105},{"ts":1643068800000,"date":"2022-01-25","eq":129.7751},{"ts":1645056000000,"date":"2022-02-17","eq":128.6234},{"ts":1647216000000,"date":"2022-03-14","eq":134.3321},{"ts":1649203200000,"date":"2022-04-06","eq":135.997},{"ts":1651536000000,"date":"2022-05-03","eq":131.1263},{"ts":1653523200000,"date":"2022-05-26","eq":121.9638},{"ts":1655683200000,"date":"2022-06-20","eq":113.6469},{"ts":1657670400000,"date":"2022-07-13","eq":114.1172},{"ts":1659657600000,"date":"2022-08-05","eq":114.3547},{"ts":1661817600000,"date":"2022-08-30","eq":109.5824},{"ts":1663804800000,"date":"2022-09-22","eq":102.6353},{"ts":1665964800000,"date":"2022-10-17","eq":100.2829},{"ts":1667952000000,"date":"2022-11-09","eq":88.1526},{"ts":1669939200000,"date":"2022-12-02","eq":88.2369},{"ts":1672185600000,"date":"2022-12-28","eq":86.4872},{"ts":1674172800000,"date":"2023-01-20","eq":89.8585},{"ts":1676332800000,"date":"2023-02-14","eq":89.8913},{"ts":1678320000000,"date":"2023-03-09","eq":88.0132},{"ts":1680480000000,"date":"2023-04-03","eq":94.8243},{"ts":1682640000000,"date":"2023-04-28","eq":95.3971},{"ts":1684886400000,"date":"2023-05-24","eq":94.5341},{"ts":1686873600000,"date":"2023-06-16","eq":95.6684},{"ts":1689033600000,"date":"2023-07-11","eq":95.0541},{"ts":1691020800000,"date":"2023-08-03","eq":94.9012},{"ts":1693180800000,"date":"2023-08-28","eq":91.5425},{"ts":1695168000000,"date":"2023-09-20","eq":90.5453},{"ts":1697155200000,"date":"2023-10-13","eq":88.7203},{"ts":1699315200000,"date":"2023-11-07","eq":98.5395},{"ts":1701302400000,"date":"2023-11-30","eq":102.7163},{"ts":1703635200000,"date":"2023-12-27","eq":115.7133},{"ts":1705881600000,"date":"2024-01-22","eq":112.4045},{"ts":1707868800000,"date":"2024-02-14","eq":121.0075},{"ts":1709856000000,"date":"2024-03-08","eq":131.2976},{"ts":1712188800000,"date":"2024-04-04","eq":133.0555},{"ts":1714348800000,"date":"2024-04-29","eq":132.2999},{"ts":1716422400000,"date":"2024-05-23","eq":134.2958},{"ts":1718582400000,"date":"2024-06-17","eq":135.0849},{"ts":1720569600000,"date":"2024-07-10","eq":134.4732},{"ts":1722556800000,"date":"2024-08-02","eq":128.9189},{"ts":1724716800000,"date":"2024-08-27","eq":129.1857},{"ts":1726704000000,"date":"2024-09-19","eq":132.3212},{"ts":1728864000000,"date":"2024-10-14","eq":138.1995},{"ts":1730851200000,"date":"2024-11-06","eq":143.802},{"ts":1732838400000,"date":"2024-11-29","eq":152.5795},{"ts":1735257600000,"date":"2024-12-27","eq":152.1588},{"ts":1737590400000,"date":"2025-01-23","eq":157.6445},{"ts":1739750400000,"date":"2025-02-17","eq":159.394},{"ts":1741737600000,"date":"2025-03-12","eq":148.3235},{"ts":1743724800000,"date":"2025-04-04","eq":144.0509},{"ts":1746144000000,"date":"2025-05-02","eq":143.3684},{"ts":1748304000000,"date":"2025-05-27","eq":158.5184},{"ts":1750291200000,"date":"2025-06-19","eq":154.02},{"ts":1752451200000,"date":"2025-07-14","eq":161.917},{"ts":1754438400000,"date":"2025-08-06","eq":159.2382},{"ts":1756425600000,"date":"2025-08-29","eq":160.1442},{"ts":1758585600000,"date":"2025-09-23","eq":164.5003},{"ts":1760572800000,"date":"2025-10-16","eq":171.1707},{"ts":1762819200000,"date":"2025-11-11","eq":171.9928},{"ts":1764806400000,"date":"2025-12-04","eq":172.8195},{"ts":1767571200000,"date":"2026-01-05","eq":176.3999},{"ts":1769558400000,"date":"2026-01-28","eq":180.5675},{"ts":1771545600000,"date":"2026-02-20","eq":175.0614},{"ts":1773792000000,"date":"2026-03-18","eq":185.2313},{"ts":1776124800000,"date":"2026-04-14","eq":188.6342},{"ts":1778198400000,"date":"2026-05-08","eq":196.392},{"ts":1780358400000,"date":"2026-06-02","eq":202.8433},{"ts":1782345600000,"date":"2026-06-25","eq":196.1458},{"ts":1784505600000,"date":"2026-07-20","eq":195.8918},{"ts":1786492800000,"date":"2026-08-12","eq":193.8318},{"ts":1788480000000,"date":"2026-09-04","eq":207.7354},{"ts":1790640000000,"date":"2026-09-29","eq":212.5344},{"ts":1792627200000,"date":"2026-10-22","eq":207.5619},{"ts":1794787200000,"date":"2026-11-16","eq":204.6055},{"ts":1796774400000,"date":"2026-12-09","eq":202.2553},{"ts":1796860800000,"date":"2026-12-10","eq":200.438}],"bench_curve":[100.1192,101.0224,102.578,103.5715,106.1727,107.1308,107.577,109.7323,109.2674,110.2105,112.1715,114.1077,115.4005,116.2069,115.2095,116.5083,119.3964,118.4296,120.8003,114.1657,114.7501,111.0354,115.543,112.8567,109.7022,104.1313,108.2178,113.3356,111.4142,107.3289,104.9382,106.0918,109.5391,104.4106,107.558,109.7773,108.473,109.1378,108.9587,109.5639,113.3974,111.7449,113.392,112.8808,114.1427,112.8148,112.571,114.7392,118.3553,119.6862,122.7051,125.008,126.8054,125.5785,128.3249,130.1008,132.2958,127.5858,131.2059,133.1631,136.6516,137.4384,141.1873,140.5403,143.0857,144.8006,134.5043,126.9891,133.0713,136.8259,135.8881,138.7221,140.6406,142.1479,145.4896,147.4859,150.0104,149.5525,151.4982,151.7531,154.0029,151.2157,153.9655,160.0629,165.3633,165.0012,164.6056,168.1926,167.3691,167.865,168.2586,168.0326,166.9475,165.4743],"experiment_id":"dd5b09bc82188e70791f4c5eb9cfab3fe8141b6c95913c6d1e2e204ee51bb989"},"universe_scanner":{"total_active_eur_non_stable":418,"qualified_above_volume_floor":10,"min_quote_volume_eur":2000000.0,"selected_markets":["BTC-EUR","ETH-EUR","SOL-EUR","XRP-EUR","HYPE-EUR","ADA-EUR"],"top_candidates":[{"market":"BTC-EUR","volume_eur_24h":57640190.38,"last_eur":43802.0},{"market":"SOL-EUR","volume_eur_24h":19074208.93,"last_eur":53.356},{"market":"XRP-EUR","volume_eur_24h":10736926.14,"last_eur":0.71966},{"market":"HYPE-EUR","volume_eur_24h":9031044.72,"last_eur":55.525},{"market":"ETH-EUR","volume_eur_24h":8889009.07,"last_eur":1347.16},{"market":"ADA-EUR","volume_eur_24h":4689635.42,"last_eur":0.11615},{"market":"SQD-EUR","volume_eur_24h":2809686.39,"last_eur":0.010659},{"market":"NEAR-EUR","volume_eur_24h":2554616.64,"last_eur":2.3793},{"market":"ALGO-EUR","volume_eur_24h":2495494.4,"last_eur":0.094944},{"market":"XLM-EUR","volume_eur_24h":2063899.19,"last_eur":0.114}]},"live_paper":{"total_equity_eur":98.5,"drift_summary":"OK","sleeves":[{"account_id":"paper-btc-eur-1d","market":"BTC-EUR","strategy":"vol_managed_trend","equity_eur":50.0,"exposure_pct":"0.00","bars_processed":1,"fills":0,"drift_status":"OK"},{"account_id":"paper-eth-eur-1d","market":"ETH-EUR","strategy":"vol_managed_trend","equity_eur":50.0,"exposure_pct":"0.00","bars_processed":1,"fills":0,"drift_status":"OK"}],"global_portfolio":{"version":"proora-v2.0-paper-only","mode":"PAPER_ONLY","live_trading_allowed":false,"account_id":"global-paper-main","starting_cash_eur":100.0,"equity_eur":98.5,"cash_eur":0.0,"total_return_pct":-1.5,"daily_return_pct":-0.88,"peak_equity_eur":100.48,"current_dd_pct":1.97,"max_close_dd_pct":1.97,"max_intrabar_dd_pct":1.97,"fees_cum_eur":0.1198,"trade_count":4,"days_live":9,"target_days_live":90,"last_bar_ms":1796860800000,"last_bar_date":"2026-12-10","live_pillar_weights_pct":{"cash":20.2,"crypto":0.0,"gold":0.0,"stocks":79.8},"live_pillar_eur":{"cash":19.9,"gold":0.0,"stocks":78.6,"crypto":0.0},"macro_word":"SELETTIVO","emergency_halt":false,"drift_status":"OK","chain_tip":"9641c7f132b4121fba0dabe57a06e90db628561bf4aed64713adc7c347b77367","positions":[{"symbol":"SXR8.DE","name":"S&P 500 UCITS EUR","pillar":"stocks","quantity":0.110181,"price_eur":713.34,"value_eur":78.6,"weight_pct":79.8},{"symbol":"XEON.DE","name":"Monetario EUR (€STR)","pillar":"cash","quantity":0.131737,"price_eur":151.06,"value_eur":19.9,"weight_pct":20.2}],"recent_trades":[{"date":"2026-12-08","symbol":"SXR8.DE","pillar":"stocks","side":"BUY","quantity":0.054964,"fill_price":722.1,"gross_eur":39.69,"fee_eur":0.0397,"reason":"Ingresso / ribilanciamento"},{"date":"2026-12-08","symbol":"XEON.DE","pillar":"cash","side":"SELL","quantity":0.263223,"fill_price":150.99,"gross_eur":39.74,"fee_eur":0.0159,"reason":"Riduzione Risk Parity"},{"date":"2026-12-01","symbol":"XEON.DE","pillar":"cash","side":"BUY","quantity":0.394961,"fill_price":150.99,"gross_eur":59.64,"fee_eur":0.0239,"reason":"Allocazione iniziale"},{"date":"2026-12-01","symbol":"SXR8.DE","pillar":"stocks","side":"BUY","quantity":0.055217,"fill_price":729.84,"gross_eur":40.3,"fee_eur":0.0403,"reason":"Allocazione iniziale"}],"live_curve":[{"date":"2026-11-30","eq":100.0},{"date":"2026-12-01","eq":100.2452},{"date":"2026-12-02","eq":100.3475},{"date":"2026-12-03","eq":100.477},{"date":"2026-12-04","eq":99.9711},{"date":"2026-12-07","eq":99.289},{"date":"2026-12-08","eq":98.8828},{"date":"2026-12-09","eq":99.3675},{"date":"2026-12-10","eq":98.4972}]}},"integrity":{"sqlite_integrity":"ok","sqlite_sha256":"9220724178217177d8ae1edde0ce9bfb9e85b96ce84e98aa42f63538bcae55f8","gz_sha256":"3a579cb54dd20e8f2c4633b3c39069e8749806d3bfcdc0b0f1257b55728442ba","global_chain_tip":"9641c7f132b4121fba0dabe57a06e90db628561bf4aed64713adc7c347b77367"}};
+(function() {
+  const PILLARS = [
+    { key: 'cash', label: 'Liquidità', full: 'Monetario EUR (€STR)', color: '#7992ad' },
+    { key: 'gold', label: 'Oro', full: 'Oro Fisico EUR', color: '#d4b872' },
+    { key: 'stocks', label: 'Azioni', full: 'Azioni Globali EUR', color: '#58c293' },
+    { key: 'crypto', label: 'Crypto', full: 'Crypto Liquide EUR', color: '#6da7d9' },
+  ];
+  let DATA = window.__PROORA_DATA__;
+  let selectedPillar = null;
+  let activeQ = 'action';
+
+  function fmtEur(v) {
+    const n = Number(v || 0);
+    return '€' + n.toFixed(2).replace('.', ',');
+  }
+  function fmtPct(v, sign) {
+    const n = Number(v || 0);
+    const s = (sign && n > 0) ? '+' : '';
+    return s + n.toFixed(1).replace('.', ',') + '%';
+  }
+  function esc(str) {
+    const d = document.createElement('div');
+    d.textContent = String(str ?? '');
+    return d.innerHTML;
+  }
+
+  function renderCompass() {
+    const ga = DATA.global_agent || {};
+    const gp = (DATA.live_paper && DATA.live_paper.global_portfolio) ? DATA.live_paper.global_portfolio : null;
+    const pw = (gp && gp.live_pillar_weights_pct) ? gp.live_pillar_weights_pct : (ga.pillar_weights_pct || { cash: 100, gold: 0, stocks: 0, crypto: 0 });
+    const pEur = (gp && gp.live_pillar_eur) ? gp.live_pillar_eur : null;
+    const r = 106;
+    const C = 2 * Math.PI * r;
+    const gap = 8;
+    const activePillars = PILLARS.filter(p => (pw[p.key] || 0) > 0.2);
+    const totalGap = activePillars.length > 1 ? gap * activePillars.length : 0;
+    const usable = Math.max(10, C - totalGap);
+    let offset = 0;
+
+    const arcsEl = document.getElementById('ringArcs');
+    arcsEl.innerHTML = '';
+    activePillars.forEach(p => {
+      const pct = Math.max(0, Number(pw[p.key] || 0));
+      const len = Math.max(4, (pct / 100) * usable);
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', '130');
+      circle.setAttribute('cy', '130');
+      circle.setAttribute('r', String(r));
+      circle.setAttribute('class', 'ring-arc' + (selectedPillar === p.key ? ' selected' : (selectedPillar ? ' dimmed' : '')));
+      circle.setAttribute('stroke', p.color);
+      circle.setAttribute('stroke-dasharray', len.toFixed(2) + ' ' + C.toFixed(2));
+      circle.setAttribute('stroke-dashoffset', (-offset).toFixed(2));
+      circle.addEventListener('click', () => {
+        selectedPillar = (selectedPillar === p.key) ? null : p.key;
+        renderCompass();
+      });
+      arcsEl.appendChild(circle);
+      offset += len + (activePillars.length > 1 ? gap : 0);
+    });
+
+    const row = document.getElementById('pillarsRow');
+    row.innerHTML = '';
+    PILLARS.forEach(p => {
+      const pct = Number(pw[p.key] || 0);
+      const btn = document.createElement('button');
+      btn.className = 'pillar-btn' + (selectedPillar === p.key ? ' active' : '');
+      btn.innerHTML = '<div class="p-dot" style="background:' + p.color + '"></div>'
+        + '<div class="p-name">' + esc(p.label) + '</div>'
+        + '<div class="p-pct">' + Math.round(pct) + '%</div>';
+      btn.addEventListener('click', () => {
+        selectedPillar = (selectedPillar === p.key) ? null : p.key;
+        renderCompass();
+      });
+      row.appendChild(btn);
+    });
+
+    const chipEl = document.getElementById('centerChip');
+    const valEl = document.getElementById('centerVal');
+    const wordEl = document.getElementById('centerWord');
+    const subEl = document.getElementById('centerSub');
+    if (selectedPillar) {
+      const pObj = PILLARS.find(x => x.key === selectedPillar);
+      const pct = Number(pw[selectedPillar] || 0);
+      const eurVal = pEur ? Number(pEur[selectedPillar] || 0) : null;
+      chipEl.textContent = pObj.label.toUpperCase();
+      valEl.textContent = eurVal != null ? fmtEur(eurVal) : (Math.round(pct) + '%');
+      wordEl.textContent = pct > 0 ? (Math.round(pct) + '% ATTIVO') : 'IN ATTESA';
+      wordEl.style.color = pct > 0 ? pObj.color : '#8ea0b5';
+      subEl.textContent = pObj.full;
+    } else {
+      const eq = gp
+        ? gp.equity_eur
+        : ((DATA.live_paper && DATA.live_paper.total_equity_eur != null) ? DATA.live_paper.total_equity_eur : 100);
+      chipEl.textContent = ga.macro_chip || 'PAPER PORTAFOGLIO';
+      valEl.textContent = fmtEur(eq);
+      wordEl.textContent = ga.macro_word || 'PROTETTO';
+      wordEl.style.color = (ga.macro_word === 'IN CORSA') ? '#58c293' : (ga.macro_word === 'BLINDATO' ? '#d97b7b' : '#d4b872');
+      if (gp) {
+        const retTxt = fmtPct(gp.total_return_pct || 0, true);
+        subEl.textContent = 'Giorno ' + (gp.days_live || 1) + ' · ' + retTxt + ' · ' + (DATA.updated_date_short || 'oggi');
+      } else {
+        subEl.textContent = 'Agg. ' + (DATA.updated_date_short || 'oggi') + ' · tocca un arco';
+      }
+    }
+  }
+
+  function renderVoice() {
+    const ga = DATA.global_agent || {};
+    const t = document.getElementById('voiceTitle');
+    const b = document.getElementById('voiceBody');
+    if (activeQ === 'action') {
+      t.textContent = ga.voice_main || 'Portafoglio monitorato in modalità protetta.';
+      b.textContent = ga.voice_sub || '';
+    } else if (activeQ === 'why') {
+      t.textContent = 'Perché questa allocazione';
+      b.textContent = ga.why_long || '';
+    } else {
+      t.textContent = 'Cosa fa cambiare rotta';
+      b.textContent = ga.next_trigger || '';
+    }
+  }
+
+  function renderQuantDrawer() {
+    const ga = DATA.global_agent || {};
+    const sc = ga.cost_scenarios || {};
+    const s1 = sc['1x'] || {};
+    const s2 = sc['2x'] || {};
+    const s3 = sc['3x'] || {};
+    document.getElementById('chartSpan').textContent = (s1.start_date && s1.end_date) ? (s1.start_date + ' → ' + s1.end_date) : '';
+    const grid = document.getElementById('quantGrid');
+    const items = [
+      ['Rendimento 1x', fmtPct(s1.liquidation_return_pct, true)],
+      ['CAGR Annuo', fmtPct(s1.cagr_pct, true)],
+      ['Max Drawdown', '-' + fmtPct(s1.max_intrabar_dd_pct, false)],
+      ['Sharpe / Calmar', (Number(s1.sharpe_ann || 0).toFixed(2)) + ' / ' + (Number(s1.calmar || 0).toFixed(2))],
+    ];
+    grid.innerHTML = items.map(([k, v]) => '<div class="kv"><div class="kv-k">' + esc(k) + '</div><div class="kv-v">' + esc(v) + '</div></div>').join('');
+    document.getElementById('stressLine').textContent = fmtPct(s1.liquidation_return_pct, true) + ' · ' + fmtPct(s2.liquidation_return_pct, true) + ' · ' + fmtPct(s3.liquidation_return_pct, true);
+    const verd = ga.skeptic_verdict || 'N/D';
+    const vEl = document.getElementById('verdictLine');
+    vEl.textContent = verd;
+    vEl.style.color = verd === 'PAPER_FORWARD_CANDIDATE' ? '#58c293' : '#d4b872';
+    const b60 = ga.benchmark_60_40;
+    const bx = ga.benchmark_xeon;
+    document.getElementById('benchLine').textContent = (b60 ? ('60/40 ' + fmtPct(b60.liquidation_return_pct, true) + ' (DD -' + fmtPct(b60.max_intrabar_dd_pct, false) + ')') : '—')
+      + (bx ? (' · XEON ' + fmtPct(bx.liquidation_return_pct, true)) : '');
+
+    // SVG Equity curve
+    const svg = document.getElementById('equitySvg');
+    const curve = (ga.curve || []).map(p => Number(p.eq));
+    const bench = (ga.bench_curve || []).map(Number);
+    if (curve.length >= 2) {
+      const all = curve.concat(bench.length ? bench : []);
+      const mn = Math.min(...all) * 0.98;
+      const mx = Math.max(...all) * 1.02;
+      const span = Math.max(1e-6, mx - mn);
+      const pts = (arr) => arr.map((v, i) => {
+        const x = (i / Math.max(1, arr.length - 1)) * 356 + 2;
+        const y = 104 - ((v - mn) / span) * 96;
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      }).join(' ');
+      let inner = '';
+      if (bench.length >= 2) {
+        inner += '<polyline fill="none" stroke="rgba(142,160,181,0.45)" stroke-width="1.6" stroke-dasharray="4 3" points="' + pts(bench) + '"/>';
+      }
+      inner += '<polyline fill="none" stroke="#d4b872" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + pts(curve) + '"/>';
+      svg.innerHTML = inner;
+    } else {
+      svg.innerHTML = '';
+    }
+  }
+
+  function renderUniverse() {
+    const ga = DATA.global_agent || {};
+    const gp = (DATA.live_paper && DATA.live_paper.global_portfolio) ? DATA.live_paper.global_portfolio : null;
+    const posMap = {};
+    if (gp && gp.positions) {
+      gp.positions.forEach(p => { posMap[p.symbol] = p; });
+    }
+    const scan = DATA.universe_scanner || {};
+    document.getElementById('scannerHeadline').textContent = 'Radar Multi-Mercato (' + ((ga.signals || []).length) + ' strumenti monitorati)';
+    document.getElementById('scannerSub').textContent = scan.total_active_eur_non_stable
+      ? ('Bitvavo Scanner: ' + scan.total_active_eur_non_stable + ' coppie EUR scansionate → ' + (scan.selected_markets || []).length + ' crypto liquide selezionate + 4 pilastri tradizionali EUR.')
+      : 'Universo EUR multi-mercato: Azioni Globali, Oro Fisico, Monetario €STR e Crypto liquide.';
+
+    const groups = [
+      { key: 'stocks', title: 'Azioni Globali EUR' },
+      { key: 'gold', title: 'Difesa & Materie Prime' },
+      { key: 'crypto', title: 'Crypto Liquide (Scanner Bitvavo)' },
+      { key: 'cash', title: 'Riserva Monetaria EUR' },
+    ];
+    const sigs = ga.signals || [];
+    const tw = ga.target_weights || {};
+    const container = document.getElementById('universeList');
+    container.innerHTML = '';
+
+    groups.forEach(g => {
+      const list = sigs.filter(s => s.pillar === g.key);
+      if (!list.length) return;
+      const h = document.createElement('div');
+      h.className = 'section-label';
+      h.textContent = g.title;
+      container.appendChild(h);
+      list.forEach(s => {
+        const pos = posMap[s.symbol];
+        const w = pos ? Number(pos.weight_pct || 0) : (Number(tw[s.symbol] || 0) * 100);
+        const active = w > 0.4;
+        const dotColor = active ? (g.key === 'gold' ? '#d4b872' : (g.key === 'cash' ? '#7992ad' : '#58c293')) : '#42556b';
+        const card = document.createElement('div');
+        card.className = 'asset-card';
+        const heldLine = pos
+          ? ('<div class="pass-line"><span>Detenuto PAPER</span><span>' + fmtEur(pos.value_eur) + ' (' + Number(pos.quantity).toFixed(4) + ')</span></div>')
+          : '';
+        card.innerHTML =
+          '<div class="asset-top">'
+            + '<div class="asset-left">'
+              + '<span class="status-dot" style="background:' + dotColor + '"></span>'
+              + '<div style="min-width:0">'
+                + '<div class="asset-title">' + esc(s.name || s.symbol) + '</div>'
+                + '<div class="asset-sub">' + esc(s.symbol) + ' · ' + esc(s.engine || 'Monitor') + '</div>'
+              + '</div>'
+            + '</div>'
+            + '<div class="asset-right">'
+              + '<div class="asset-weight" style="color:' + (active ? '#f4f1ea' : '#7f93a8') + '">' + Math.round(w) + '%</div>'
+              + '<div class="asset-tag">' + esc(s.action || 'ATTENDI') + '</div>'
+            + '</div>'
+          + '</div>'
+          + '<div class="passport">'
+            + heldLine
+            + '<div class="pass-line"><span>Regime rilevato</span><span>' + esc(s.regime || '—') + '</span></div>'
+            + '<div class="pass-line"><span>Ultimo prezzo</span><span>' + (s.last_close != null ? fmtEur(s.last_close) : '—') + '</span></div>'
+            + '<div class="pass-line"><span>Stop di sicurezza</span><span>' + (s.stop_price != null ? fmtEur(s.stop_price) : 'Non attivo') + '</span></div>'
+            + '<div style="margin-top:8px;color:var(--ivory)">' + esc(s.why || '') + '</div>'
+            + '<div style="margin-top:4px;font-size:11.5px;color:var(--dim)">Svolta: ' + esc(s.invalidation || '—') + '</div>'
+          + '</div>';
+        card.addEventListener('click', () => card.classList.toggle('expanded'));
+        container.appendChild(card);
+      });
+    });
+  }
+
+  function renderControllo() {
+    document.getElementById('ctrlUpdated').textContent = DATA.generated_at_utc || '—';
+    const lp = DATA.live_paper || {};
+    const gp = lp.global_portfolio || null;
+    const days = gp ? Number(gp.days_live || 0) : 0;
+    const targetDays = gp ? Number(gp.target_days_live || 90) : 90;
+    const pctBar = Math.min(100, Math.max(2, Math.round((days / Math.max(1, targetDays)) * 100)));
+    document.getElementById('ctrlDaysLabel').textContent = 'Track record: Giorno ' + days + ' / ' + targetDays;
+    document.getElementById('ctrlRetLabel').textContent = fmtPct(gp ? gp.total_return_pct : 0, true);
+    document.getElementById('ctrlProgressBar').style.width = pctBar + '%';
+    document.getElementById('ctrlLiveEq').textContent = fmtEur(gp ? gp.equity_eur : (lp.total_equity_eur || 100));
+    document.getElementById('ctrlDailyRet').textContent = fmtPct(gp ? gp.daily_return_pct : 0, true);
+    document.getElementById('ctrlLiveDd').textContent = '-' + fmtPct(gp ? gp.max_intrabar_dd_pct : 0, false);
+    document.getElementById('ctrlLiveFees').textContent = fmtEur(gp ? gp.fees_cum_eur : 0);
+    document.getElementById('ctrlDrift').textContent = lp.drift_summary || 'OK';
+    document.getElementById('ctrlSqlite').textContent = (DATA.integrity && DATA.integrity.sqlite_integrity) ? DATA.integrity.sqlite_integrity : 'ok';
+    document.getElementById('ctrlChain').textContent = (DATA.integrity && DATA.integrity.global_chain_tip) ? DATA.integrity.global_chain_tip : (gp && gp.chain_tip ? gp.chain_tip : '—');
+    document.getElementById('ctrlHash').textContent = (DATA.integrity && DATA.integrity.sqlite_sha256) ? DATA.integrity.sqlite_sha256 : 'verifica locale';
+
+    const trEl = document.getElementById('ctrlTrades');
+    const trades = (gp && gp.recent_trades) ? gp.recent_trades : [];
+    if (!trades.length) {
+      trEl.innerHTML = '<div class="ctrl-row"><span class="ctrl-k">Nessuna operazione eseguita finora</span><span class="ctrl-v">—</span></div>';
+    } else {
+      trEl.innerHTML = trades.slice(0, 8).map(t => {
+        const c = t.side === 'BUY' ? '#58c293' : '#d4b872';
+        return '<div class="ctrl-row">'
+          + '<div><div style="color:var(--ivory);font-weight:560">' + esc(t.symbol) + ' · <span style="color:' + c + '">' + esc(t.side) + '</span></div>'
+          + '<div style="font-size:11px;color:var(--dim);margin-top:2px">' + esc(t.date) + ' · ' + esc(t.reason) + '</div></div>'
+          + '<div class="ctrl-v">' + fmtEur(t.gross_eur) + '</div>'
+          + '</div>';
+      }).join('');
+    }
+  }
+
+  function renderAll() {
+    renderCompass();
+    renderVoice();
+    renderQuantDrawer();
+    renderUniverse();
+    renderControllo();
+  }
+
+  document.querySelectorAll('.seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeQ = btn.dataset.q;
+      renderVoice();
+    });
+  });
+
+  document.getElementById('compassCenter').addEventListener('click', () => {
+    selectedPillar = null;
+    renderCompass();
+  });
+
+  document.getElementById('quantToggle').addEventListener('click', () => {
+    const p = document.getElementById('quantPanel');
+    const open = p.classList.toggle('open');
+    document.getElementById('quantToggle').setAttribute('aria-expanded', String(open));
+    document.getElementById('quantArrow').textContent = open ? '▴' : '▾';
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.view;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.view').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('view-' + v).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  renderAll();
+
+  // Native Android / Samsung Galaxy S26 WebAPK install button
+  let deferredInstall = null;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (installBtn) installBtn.style.display = 'inline-block';
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', () => {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      deferredInstall.userChoice.finally(() => {
+        deferredInstall = null;
+        installBtn.style.display = 'none';
+      });
+    });
+  }
+  window.addEventListener('appinstalled', () => {
+    if (installBtn) installBtn.style.display = 'none';
+  });
+
+  // If served over HTTP(S) (e.g. GitHub Pages on S26), refresh live data.json silently
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    fetch('./data.json', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : null)
+      .then(fresh => { if (fresh && fresh.global_agent) { DATA = fresh; renderAll(); } })
+      .catch(() => {});
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+})();
+</script>
+</body>
+</html>
