@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 512 512" role="img" aria-label="PROORA">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2136"/>
+      <stop offset="100%" stop-color="#050b13"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3ca89"/>
+      <stop offset="100%" stop-color="#b8964e"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bg)" stroke="#1e344d" stroke-width="6"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#182c42" stroke-width="4"/>
+  <path d="M180 374 V138 H282 C338 138 372 170 372 218 C372 266 338 298 282 298 H222 V374 Z M222 180 V256 H278 C308 256 328 240 328 218 C328 196 308 180 278 180 Z" fill="#f4f1ea"/>
+  <path d="M222 256 H290 L336 218" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="336" cy="218" r="10" fill="#d4b872"/>
+</svg>
